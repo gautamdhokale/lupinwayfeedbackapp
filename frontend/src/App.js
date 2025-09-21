@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import FeedbackForm from './components/FeedbackForm';
 import FeedbackList from './components/FeedbackList';
@@ -10,10 +10,14 @@ function App() {
   const [feedbacks, setFeedbacks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const fetchedRef = useRef(false);
 
   // Fetch all feedback on component mount
   useEffect(() => {
-    fetchFeedbacks();
+    if (!fetchedRef.current) {
+      fetchedRef.current = true;
+      fetchFeedbacks();
+    }
   }, []);
 
   const fetchFeedbacks = async () => {
